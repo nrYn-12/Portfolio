@@ -3,161 +3,686 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Narayanan E | Portfolio</title>
-  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+  <meta name="theme-color" content="#03080f">
+  <meta name="description" content="Portfolio of Narayanan E — Electronics & Communication Engineering Graduate specializing in C Programming, Python, and Embedded Systems.">
+  <title>Narayanan E | Embedded Systems &amp; Python Developer</title>
 
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Styles -->
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+  <!-- App Script -->
+  <script src="script.js" defer></script>
 </head>
 <body>
-  <header>
-    <nav>
-      <ul>
-        <li><a href="#home">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Project</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
-  </header>
+  <!-- Top Scroll Progress Bar -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
-  <!-- Hero / Intro -->
-  <section class="intro" id="home">
-    <div class="intro-text">
-      <h1>Hello, It's Me<br><span>Narayanan E</span><br>
-        And I'm a <span class="typing-animation">Developer</span>
-      </h1>
-      <p>
-        I'm a passionate web developer and Python programmer from Tiruvannamalai,
-        currently pursuing B.E. (Electronics & Communication Engineering)
-        at Erode Sengunthar Engineering College.  
-        I love building clean, responsive websites and exploring frontend development.
-      </p>
-      <div class="social-links">
-        <a href="https://wa.me/917812881224" target="_blank"><i class="fab fa-whatsapp"></i></a>
-        <a href="https://www.instagram.com/nryn_.17?igsh=bWFpaTN6Mm82azV5" target="_blank"><i class="fab fa-instagram"></i></a>
-        <a href="https://www.linkedin.com/in/narayanan-e-bb0003280/" target="_blank"><i class="fab fa-linkedin-in"></i></a>
-        <a href="https://github.com/nrYn-12" target="_blank"><i class="fab fa-github"></i></a>
-      </div>
-      <a href="#about" class="btn">More About Me</a>
-    </div>
-
-    <div class="intro-image">
-      <img src="nryn.jpg" alt="Narayanan E">
-    </div>
-  </section>
-
-  <!-- About -->
-  <section class="about" id="about">
-    <div class="about-image">
-      <img src="Deyy !.jpg" alt="Narayanan E">
-    </div>
-    <div class="about-text">
-      <h2>About <span>Me</span></h2>
-      <h3>Python Developer</h3>
-      <p>
-        I am a skilled web developer and programmer with experience in building responsive
-        and dynamic web pages using HTML, CSS, and JavaScript.  
-        My interests lie in Python and frontend development, focusing on clean user interfaces
-        and smooth user experiences.
-      </p>
-      <a href="nrYn Resume (2).pdf" class="btn" download>Download Resume</a>
-    </div>
-  </section>
-
-  <!-- Skills -->
-  <section class="skills-section" id="skills">
-    <h2>Technical Skills</h2>
-
-    <div class="skill-bar">
-      <p>HTML</p>
-      <div class="progress"><div class="progress-done" data-done="80"></div></div>
-    </div>
-
-    <div class="skill-bar">
-      <p>CSS</p>
-      <div class="progress"><div class="progress-done" data-done="77"></div></div>
-    </div>
-
-    <div class="skill-bar">
-      <p>Python</p>
-      <div class="progress"><div class="progress-done" data-done="85"></div></div>
-    </div>
-
-    <div class="skill-bar">
-      <p>SQL (RDBMS)</p>
-      <div class="progress"><div class="progress-done" data-done="83"></div></div>
-    </div>
-  </section>
-
-  <!-- Projects -->
-<section class="projects-section" id="projects">
-  <h2>Latest <span>Projects</span></h2>
-  <div class="projects-container">
-
-    <!-- Project 1 -->
-    <div class="project-card" onclick="toggleDescription(this)">
-      <h3>SMART HOSTEL LEAVE AND GATE PASS MANAGEMENT SYSTEM (HMS)</h3>
-      <p class="project-desc">
-        A Django-based web application for automating hostel leave approvals and gate-pass generation.
-        It integrates student, warden, and security modules with QR-based verification for secure authentication.
-      </p>
-    </div>
-
-    <!-- Project 2 -->
-    <div class="project-card" onclick="toggleDescription(this)">
-      <h3>INVENTORY MANAGER</h3>
-      <p class="project-desc">
-        This is a Flask-based web application to manage inventory of products across multiple warehouse locations.
-        It supports tracking product stock movements (in, out, transfers) and reporting current balances by location.
-      </p>
-    </div>
-
-    <!-- Project 3 -->
-    <div class="project-card" onclick="toggleDescription(this)">
-      <h3>PERSONAL PORTFOLIO WEBSITE</h3>
-      <p class="project-desc">
-        A modern, responsive personal portfolio built using HTML, CSS, and JavaScript to showcase skills,
-        projects, and contact details with smooth animations and a clean UI design.
-      </p>
-    </div>
-
+  <!-- High-Graphics Animated Circuit Canvas & Ambient Lighting -->
+  <canvas id="circuit-bg" class="circuit-canvas" aria-hidden="true"></canvas>
+  <div class="bg-atmosphere" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="bg-orb orb-cyan"></div>
+    <div class="bg-orb orb-emerald"></div>
+    <div class="bg-orb orb-cobalt"></div>
   </div>
-</section>
 
+  <!-- Sticky Glass Header -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-container">
+      <a href="#home" class="brand" aria-label="Narayanan E Home">
+        <span class="brand-chip">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="6" y="6" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M9 2V6M15 2V6M9 18V22M15 18V22M2 9H6M2 15H6M18 9H22M18 15H22" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-name">Narayanan <span>E</span></span>
+      </a>
 
+      <button
+        class="nav-toggle"
+        id="nav-toggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+      >
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
 
-  <!-- Contact -->
-  <section class="contact" id="contact">
-    <div class="contact-content">
-      <div class="contact-info">
-        <h2>Contact <span>Me</span></h2>
-        <p>Let's Work Together!</p>
-        <p><strong>Email:</strong> narayanan1217@gmail.com</p>
-        <p><strong>Phone:</strong> 7812881224</p>
-        <div class="social-links">
-          <a href="https://www.linkedin.com/in/narayanan-e-bb0003280/"><i class="fab fa-linkedin-in"></i></a>
-          <a href="https://github.com/nrYn-12"><i class="fab fa-github"></i></a>
-          <a href="https://www.instagram.com/nryn_.17?igsh=bWFpaTN6Mm82azV5"><i class="fab fa-instagram"></i></a>
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#about" class="nav-link">Profile</a></li>
+          <li><a href="#skills" class="nav-link">Skills</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#achievements" class="nav-link">Co-Curriculum</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <div class="nav-backdrop" id="nav-backdrop" aria-hidden="true"></div>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero section" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hud-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span class="mono-text">ECE '26 GRADUATE &bull; CGPA 7.93</span>
+          </div>
+
+          <h1>
+            Hi, I'm <span class="gradient-text">Narayanan E</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            <span class="typing-prefix">&gt;_</span>
+            <span class="typing-animation">Embedded Systems Engineer</span><span class="cursor" aria-hidden="true">|</span>
+          </p>
+
+          <p class="hero-summary">
+            Electronics &amp; Communication Engineering graduate skilled in <strong>C programming</strong>,
+            <strong>Python</strong>, and <strong>Embedded Systems</strong>—passionate about
+            microcontroller-based development, firmware debugging, and full-stack Python automation.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">
+              <span>Explore Projects</span>
+              <i class="fas fa-arrow-right" aria-hidden="true"></i>
+            </a>
+            <a href="Narayanan%20Resume%20!.pdf" class="btn btn-glass" download="Narayanan Resume !.pdf">
+              <i class="fas fa-file-arrow-down" aria-hidden="true"></i>
+              <span>Download Resume</span>
+            </a>
+            <a href="#contact" class="btn btn-outline-subtle">
+              <i class="fas fa-paper-plane" aria-hidden="true"></i>
+              <span>Hire / Connect</span>
+            </a>
+          </div>
+
+          <div class="hero-socials" aria-label="Social Links">
+            <a href="https://www.linkedin.com/in/narayanan-e-a85b79430" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="LinkedIn">
+              <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+              <span>LinkedIn</span>
+            </a>
+            <a href="https://github.com/nrYn-12" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="GitHub">
+              <i class="fab fa-github" aria-hidden="true"></i>
+              <span>GitHub</span>
+            </a>
+            <a href="mailto:narayanan1217@gmail.com" class="social-pill email-action" data-email="narayanan1217@gmail.com" aria-label="Email Narayanan E">
+              <i class="fas fa-envelope" aria-hidden="true"></i>
+              <span>Email</span>
+            </a>
+          </div>
+
+          <div class="telemetry-strip">
+            <div class="telemetry-item">
+              <span class="telemetry-val">7.93</span>
+              <span class="telemetry-label">B.E. ECE CGPA</span>
+            </div>
+            <div class="telemetry-sep" aria-hidden="true"></div>
+            <div class="telemetry-item">
+              <span class="telemetry-val">C &bull; Python</span>
+              <span class="telemetry-label">Core Languages</span>
+            </div>
+            <div class="telemetry-sep" aria-hidden="true"></div>
+            <div class="telemetry-item">
+              <span class="telemetry-val">SRM &bull; IITM</span>
+              <span class="telemetry-label">Conference &amp; Workshop</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="holo-frame">
+            <div class="holo-ring holo-ring-outer" aria-hidden="true"></div>
+            <div class="holo-ring holo-ring-inner" aria-hidden="true"></div>
+            <div class="holo-corner tl" aria-hidden="true"></div>
+            <div class="holo-corner tr" aria-hidden="true"></div>
+            <div class="holo-corner bl" aria-hidden="true"></div>
+            <div class="holo-corner br" aria-hidden="true"></div>
+
+            <div class="portrait-box">
+              <img src="nryn.jpg" alt="Portrait of Narayanan E" width="400" height="400" loading="eager">
+            </div>
+
+            <div class="hud-chip chip-top">
+              <i class="fas fa-microchip" aria-hidden="true"></i>
+              <span>Embedded &amp; C</span>
+            </div>
+            <div class="hud-chip chip-bottom">
+              <i class="fab fa-python" aria-hidden="true"></i>
+              <span>Python &amp; SQL</span>
+            </div>
+            <div class="hud-chip chip-side">
+              <i class="fas fa-location-dot" aria-hidden="true"></i>
+              <span>Tiruvannamalai</span>
+            </div>
+          </div>
         </div>
       </div>
+    </section>
 
-      <div class="contact-form">
-        <form id="contact-form">
-  <input type="text" name="user_name" placeholder="Enter Your Name" required>
-  <input type="email" name="user_email" placeholder="Enter Your Email" required>
-  <input type="text" name="user_subject" placeholder="Enter Your Subject" required>
-  <textarea name="message" placeholder="Enter Your Message" required></textarea>
-  <button type="submit" class="btn">Submit</button>
-</form>
-<p id="success-msg" style="display:none; color:#00f0ff; margin-top:10px;">Message sent successfully ✅</p>
+    <!-- Career Objective & Education -->
+    <section class="about section" id="about">
+      <div class="container about-grid">
+        <div class="about-media reveal">
+          <div class="glass-portrait-card spotlight-card">
+            <div class="card-spotlight" aria-hidden="true"></div>
+            <div class="about-photo-wrap">
+              <img src="Deyy !.jpg" alt="Narayanan E outdoor portrait" width="380" height="460" loading="lazy">
+              <div class="photo-scanline" aria-hidden="true"></div>
+            </div>
+            <div class="portrait-footer">
+              <div class="mono-badge">ECE // 2026</div>
+              <div class="signal-bars" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+          </div>
+        </div>
 
+        <div class="about-body reveal">
+          <span class="section-eyebrow">Career Objective &amp; Education</span>
+          <h2>Bridging <span>Embedded Hardware</span> &amp; <span>Python Software</span></h2>
+
+          <blockquote class="objective-box">
+            <p>
+              "Enthusiastic Electronics and Communication Engineering graduate with knowledge of
+              C programming, Python, and Embedded Systems, with a keen interest in
+              microcontroller-based development, programming, and debugging. Eager to contribute
+              to innovative projects by applying skills in both Python development and Embedded
+              Systems while continuously enhancing technical expertise."
+            </p>
+          </blockquote>
+
+          <div class="edu-cards">
+            <article class="edu-card spotlight-card">
+              <div class="card-spotlight" aria-hidden="true"></div>
+              <div class="edu-top">
+                <span class="edu-year">2026</span>
+                <span class="edu-cgpa">CGPA: 7.93</span>
+              </div>
+              <h3>Bachelor of Engineering (Electronics &amp; Communication Engineering)</h3>
+              <p>Erode Sengunthar Engineering College, Perundurai</p>
+            </article>
+
+            <article class="edu-card spotlight-card">
+              <div class="card-spotlight" aria-hidden="true"></div>
+              <div class="edu-top">
+                <span class="edu-year">2022</span>
+                <span class="edu-tag">HSC</span>
+              </div>
+              <h3>Higher Secondary Education (HSC)</h3>
+              <p>Maharishi Vidya Mandir Hr Sec School, Tiruvannamalai</p>
+            </article>
+          </div>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <script src="script.js"></script>
+    <!-- Technical Skills, Tools & Soft Skills -->
+    <section class="skills section" id="skills">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Engineering Stack</span>
+          <h2>Technical <span>Skills</span> &amp; Tools</h2>
+          <p>Core programming languages, embedded simulation &amp; debugging tools, and engineering strengths.</p>
+        </div>
+
+        <div class="skills-dashboard">
+          <!-- Languages & Core Domains (No Percentages — Clean Capability Cards) -->
+          <div class="skills-panel spotlight-card reveal">
+            <div class="card-spotlight" aria-hidden="true"></div>
+            <div class="panel-head">
+              <i class="fas fa-terminal" aria-hidden="true"></i>
+              <h3>Programming &amp; Core Domains</h3>
+            </div>
+
+            <div class="domain-grid">
+              <div class="domain-card">
+                <div class="domain-top">
+                  <span class="domain-icon"><i class="fas fa-c" aria-hidden="true"></i></span>
+                  <span class="domain-tag">Core Firmware</span>
+                </div>
+                <h4>C Programming</h4>
+                <p>Microcontroller-level programming, control logic, and embedded debugging.</p>
+              </div>
+
+              <div class="domain-card">
+                <div class="domain-top">
+                  <span class="domain-icon"><i class="fab fa-python" aria-hidden="true"></i></span>
+                  <span class="domain-tag">Backend &amp; Django</span>
+                </div>
+                <h4>Python Programming</h4>
+                <p>Application development, Django web workflows, and system automation.</p>
+              </div>
+
+              <div class="domain-card">
+                <div class="domain-top">
+                  <span class="domain-icon"><i class="fas fa-microchip" aria-hidden="true"></i></span>
+                  <span class="domain-tag">Real-Time Hardware</span>
+                </div>
+                <h4>Embedded Systems</h4>
+                <p>Sensors, relay actuation, and real-time electrical parameter monitoring.</p>
+              </div>
+
+              <div class="domain-card">
+                <div class="domain-top">
+                  <span class="domain-icon"><i class="fas fa-database" aria-hidden="true"></i></span>
+                  <span class="domain-tag">Relational Data</span>
+                </div>
+                <h4>SQL (RDBMS)</h4>
+                <p>Centralized schemas for records, role permissions, and status tracking.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tools & Soft Skills -->
+          <div class="tools-column reveal">
+            <div class="tools-panel spotlight-card">
+              <div class="card-spotlight" aria-hidden="true"></div>
+              <div class="panel-head">
+                <i class="fas fa-screwdriver-wrench" aria-hidden="true"></i>
+                <h3>Development &amp; Simulation Tools</h3>
+              </div>
+
+              <div class="tool-grid">
+                <div class="tool-tile">
+                  <div class="tool-icon"><i class="fas fa-code" aria-hidden="true"></i></div>
+                  <div>
+                    <strong>VS Code</strong>
+                    <span>Code &amp; Debugging</span>
+                  </div>
+                </div>
+                <div class="tool-tile">
+                  <div class="tool-icon"><i class="fab fa-github" aria-hidden="true"></i></div>
+                  <div>
+                    <strong>GitHub</strong>
+                    <span>Version Control</span>
+                  </div>
+                </div>
+                <div class="tool-tile">
+                  <div class="tool-icon"><i class="fas fa-microchip" aria-hidden="true"></i></div>
+                  <div>
+                    <strong>Keil</strong>
+                    <span>MCU Firmware IDE</span>
+                  </div>
+                </div>
+                <div class="tool-tile">
+                  <div class="tool-icon"><i class="fas fa-wave-square" aria-hidden="true"></i></div>
+                  <div>
+                    <strong>Proteus</strong>
+                    <span>Circuit Simulation</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="soft-panel spotlight-card">
+              <div class="card-spotlight" aria-hidden="true"></div>
+              <div class="panel-head">
+                <i class="fas fa-lightbulb" aria-hidden="true"></i>
+                <h3>Soft Skills</h3>
+              </div>
+              <div class="soft-pills">
+                <div class="soft-pill">
+                  <i class="fas fa-puzzle-piece" aria-hidden="true"></i>
+                  <span>Problem Solving</span>
+                </div>
+                <div class="soft-pill">
+                  <i class="fas fa-rocket" aria-hidden="true"></i>
+                  <span>Willingness to Learn New Technologies</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flagship Projects with Custom SVG Graphics -->
+    <section class="projects section" id="projects">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Featured Engineering</span>
+          <h2>Key <span>Projects</span></h2>
+          <p>Real-world systems combining Django/SQL software automation and microcontroller-based embedded hardware control.</p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1: Smart QR-Based HMS -->
+          <article class="project-showcase spotlight-card reveal">
+            <div class="card-spotlight" aria-hidden="true"></div>
+
+            <!-- Custom High-Graphics SVG Architecture Banner -->
+            <div class="project-graphic graphic-qr" aria-hidden="true">
+              <svg viewBox="0 0 420 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="qrGrad" x1="0" y1="0" x2="420" y2="150" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#00f0ff" stop-opacity="0.22"/>
+                    <stop offset="100%" stop-color="#00ff9d" stop-opacity="0.06"/>
+                  </linearGradient>
+                </defs>
+                <rect width="420" height="150" rx="12" fill="url(#qrGrad)"/>
+                <!-- Workflow Nodes -->
+                <circle cx="48" cy="75" r="16" stroke="#00f0ff" stroke-width="1.8" fill="#061422"/>
+                <circle cx="128" cy="45" r="14" stroke="#00ff9d" stroke-width="1.6" fill="#061422"/>
+                <circle cx="128" cy="105" r="14" stroke="#3b82f6" stroke-width="1.6" fill="#061422"/>
+                <circle cx="212" cy="75" r="18" stroke="#00f0ff" stroke-width="2" fill="#071a2b"/>
+                <path d="M64 70L114 48M64 80L114 102M142 48L194 70M142 102L194 80M230 75H290" stroke="#00f0ff" stroke-width="1.6" stroke-dasharray="4 4"/>
+                <!-- Labels -->
+                <text x="48" y="79" text-anchor="middle" fill="#e6f7ff" font-family="JetBrains Mono" font-size="8">STU</text>
+                <text x="128" y="48" text-anchor="middle" fill="#a8ffd9" font-family="JetBrains Mono" font-size="7.5">ADV</text>
+                <text x="128" y="108" text-anchor="middle" fill="#9bc5ff" font-family="JetBrains Mono" font-size="7.5">HOD</text>
+                <text x="212" y="78" text-anchor="middle" fill="#00f0ff" font-family="JetBrains Mono" font-size="7.5">WRD</text>
+                <!-- QR Matrix Graphic -->
+                <rect x="296" y="33" width="84" height="84" rx="10" stroke="#00f0ff" stroke-width="1.8" fill="#04101c"/>
+                <rect x="307" y="44" width="18" height="18" rx="2" stroke="#00ff9d" stroke-width="2"/>
+                <rect x="312" y="49" width="8" height="8" fill="#00ff9d"/>
+                <rect x="351" y="44" width="18" height="18" rx="2" stroke="#00f0ff" stroke-width="2"/>
+                <rect x="356" y="49" width="8" height="8" fill="#00f0ff"/>
+                <rect x="307" y="88" width="18" height="18" rx="2" stroke="#00f0ff" stroke-width="2"/>
+                <rect x="312" y="93" width="8" height="8" fill="#00f0ff"/>
+                <rect x="334" y="50" width="8" height="8" fill="#00f0ff"/>
+                <rect x="334" y="66" width="12" height="12" fill="#00ff9d"/>
+                <rect x="352" y="72" width="14" height="8" fill="#00f0ff"/>
+                <rect x="336" y="88" width="10" height="16" fill="#00f0ff"/>
+                <rect x="354" y="92" width="12" height="12" fill="#00ff9d"/>
+                <line x1="292" y1="75" x2="384" y2="75" stroke="#00ff9d" stroke-width="1.5" opacity="0.65"/>
+              </svg>
+              <span class="graphic-badge">Python &bull; Django &bull; QR Auth</span>
+            </div>
+
+            <div class="project-body">
+              <div class="project-meta-row">
+                <span class="project-num">PROJECT 01</span>
+                <span class="project-domain">Full-Stack Web &amp; Security</span>
+              </div>
+              <h3>A Smart QR-Based Hostel Leave and Gate Pass Management System</h3>
+
+              <ul class="project-points">
+                <li>Built with <strong>Django, HTML, CSS, JavaScript, and SQL</strong> for centralized hostel operations.</li>
+                <li>Implemented <strong>role-based authentication</strong> for Students, Advisors, HODs, Wardens, and Security personnel.</li>
+                <li>Engineered a <strong>multi-level leave &amp; gate pass approval workflow</strong> with real-time status tracking.</li>
+                <li>Generated <strong>unique QR codes</strong> for approved passes to enable fast, secure verification at hostel entrances.</li>
+                <li>Centralized student profiles, leave records, approvals, and gate pass history, eliminating manual paperwork.</li>
+              </ul>
+
+              <div class="tech-tags">
+                <span>Django</span>
+                <span>Python</span>
+                <span>SQL</span>
+                <span>HTML5 / CSS3</span>
+                <span>JavaScript</span>
+                <span>QR Verification</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: Embedded Power Apparatus -->
+          <article class="project-showcase spotlight-card reveal">
+            <div class="card-spotlight" aria-hidden="true"></div>
+
+            <!-- Custom High-Graphics SVG Oscilloscope / Hardware Banner -->
+            <div class="project-graphic graphic-mcu" aria-hidden="true">
+              <svg viewBox="0 0 420 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="mcuGrad" x1="0" y1="0" x2="420" y2="150" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#00ff9d" stop-opacity="0.2"/>
+                    <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.08"/>
+                  </linearGradient>
+                </defs>
+                <rect width="420" height="150" rx="12" fill="url(#mcuGrad)"/>
+                <!-- Oscilloscope Grid -->
+                <path d="M24 35H235M24 75H235M24 115H235M65 20V130M120 20V130M175 20V130" stroke="#00f0ff" stroke-opacity="0.14" stroke-width="1"/>
+                <!-- Sine Waveform -->
+                <path d="M24 75C42 28 60 28 78 75C96 122 114 122 132 75C150 28 168 28 186 75C204 122 222 122 238 75" stroke="#00ff9d" stroke-width="2.4" stroke-linecap="round"/>
+                <!-- Secondary Pulse -->
+                <path d="M24 95H55V55H92V95H135V55H172V95H238" stroke="#00f0ff" stroke-width="1.4" stroke-opacity="0.7"/>
+                <!-- MCU Chip Icon -->
+                <rect x="288" y="38" width="76" height="74" rx="10" fill="#04101c" stroke="#00ff9d" stroke-width="1.8"/>
+                <path d="M306 24V38M326 24V38M346 24V38M306 112V126M326 112V126M346 112V126M274 58H288M274 75H288M274 92H288M364 58H378M364 75H378M364 92H378" stroke="#00f0ff" stroke-width="2" stroke-linecap="round"/>
+                <text x="326" y="72" text-anchor="middle" fill="#00ff9d" font-family="JetBrains Mono" font-size="11" font-weight="700">MCU</text>
+                <text x="326" y="88" text-anchor="middle" fill="#9bc5ff" font-family="JetBrains Mono" font-size="8">V / I / P</text>
+                <line x1="238" y1="75" x2="274" y2="75" stroke="#00ff9d" stroke-width="1.8" stroke-dasharray="4 3"/>
+              </svg>
+              <span class="graphic-badge">Embedded Systems &bull; C &bull; Keil / Proteus</span>
+            </div>
+
+            <div class="project-body">
+              <div class="project-meta-row">
+                <span class="project-num">PROJECT 02</span>
+                <span class="project-domain">Embedded Hardware &amp; Control</span>
+              </div>
+              <h3>Embedded Based-Power Apparatus Monitoring And Control System</h3>
+
+              <ul class="project-points">
+                <li>Microcontroller-driven architecture to continuously monitor electrical parameters and control power devices in real time.</li>
+                <li>Integrated <strong>sensors and relays</strong> to automate power device switching, improving operational safety and efficiency.</li>
+                <li>Tracks live electrical metrics including <strong>voltage, current, and power</strong>.</li>
+                <li>Minimizes manual supervision while maximizing power apparatus reliability and performance.</li>
+              </ul>
+
+              <div class="tech-tags">
+                <span>Embedded Systems</span>
+                <span>C Programming</span>
+                <span>Microcontrollers</span>
+                <span>Sensors &amp; Relays</span>
+                <span>Keil &amp; Proteus</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Co-Curriculum & Workshops -->
+    <section class="achievements section" id="achievements">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Co-Curriculum</span>
+          <h2>Conferences &amp; <span>Workshops</span></h2>
+          <p>Research presentations and technical workshops beyond the classroom.</p>
+        </div>
+
+        <div class="achievement-grid">
+          <article class="achievement-card spotlight-card reveal">
+            <div class="card-spotlight" aria-hidden="true"></div>
+            <div class="achievement-icon">
+              <i class="fas fa-award" aria-hidden="true"></i>
+            </div>
+            <div class="achievement-content">
+              <span class="achievement-tag">3rd National Conference &bull; SRM TRP</span>
+              <h3>National Conference Paper Presentation</h3>
+              <p>
+                Presented a technical research paper titled
+                <strong>"An Intelligent Identification and Assistant System for Blind People"</strong>
+                at the 3rd National Conference hosted by SRM TRP.
+              </p>
+            </div>
+          </article>
+
+          <article class="achievement-card spotlight-card reveal">
+            <div class="card-spotlight" aria-hidden="true"></div>
+            <div class="achievement-icon icon-emerald">
+              <i class="fas fa-cloud" aria-hidden="true"></i>
+            </div>
+            <div class="achievement-content">
+              <span class="achievement-tag">Technical Workshop &bull; IIT Madras</span>
+              <h3>Cloud Computing Workshop</h3>
+              <p>
+                Attended a hands-on technical workshop on <strong>"Cloud Computing"</strong>
+                conducted by <strong>IIT Madras</strong>, exploring cloud infrastructure and modern deployment concepts.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact section" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-info reveal">
+          <span class="section-eyebrow">Get In Touch</span>
+          <h2>Let's Build <span>Together</span></h2>
+          <p class="contact-lead">
+            Looking for entry-level opportunities in <strong>Embedded Systems</strong>,
+            <strong>C / Microcontroller Development</strong>, or <strong>Python Engineering</strong>.
+            Reach out directly or send a message below.
+          </p>
+
+          <div class="contact-list">
+            <div class="contact-tile spotlight-card">
+              <div class="card-spotlight" aria-hidden="true"></div>
+              <div class="contact-icon"><i class="fas fa-envelope" aria-hidden="true"></i></div>
+              <div class="contact-meta">
+                <span>Email</span>
+                <a href="mailto:narayanan1217@gmail.com">narayanan1217@gmail.com</a>
+              </div>
+              <button type="button" class="copy-btn" data-copy="narayanan1217@gmail.com" aria-label="Copy email">
+                <i class="far fa-copy" aria-hidden="true"></i>
+              </button>
+            </div>
+
+            <div class="contact-tile spotlight-card">
+              <div class="card-spotlight" aria-hidden="true"></div>
+              <div class="contact-icon"><i class="fas fa-phone" aria-hidden="true"></i></div>
+              <div class="contact-meta">
+                <span>Phone</span>
+                <a href="tel:+917812881224">+91 78128 81224</a>
+              </div>
+              <button type="button" class="copy-btn" data-copy="7812881224" aria-label="Copy phone number">
+                <i class="far fa-copy" aria-hidden="true"></i>
+              </button>
+            </div>
+
+            <div class="contact-tile spotlight-card">
+              <div class="card-spotlight" aria-hidden="true"></div>
+              <div class="contact-icon"><i class="fab fa-linkedin-in" aria-hidden="true"></i></div>
+              <div class="contact-meta">
+                <span>LinkedIn</span>
+                <a href="https://www.linkedin.com/in/narayanan-e-a85b79430" target="_blank" rel="noopener noreferrer">linkedin.com/in/narayanan-e-a85b79430</a>
+              </div>
+            </div>
+
+            <div class="contact-tile spotlight-card">
+              <div class="card-spotlight" aria-hidden="true"></div>
+              <div class="contact-icon"><i class="fas fa-location-dot" aria-hidden="true"></i></div>
+              <div class="contact-meta">
+                <span>Location</span>
+                <p>Tiruvannamalai, Tamil Nadu</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-socials">
+            <a href="https://www.linkedin.com/in/narayanan-e-a85b79430" target="_blank" rel="noopener noreferrer" class="social-pill">
+              <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+              <span>LinkedIn</span>
+            </a>
+            <a href="https://github.com/nrYn-12" target="_blank" rel="noopener noreferrer" class="social-pill">
+              <i class="fab fa-github" aria-hidden="true"></i>
+              <span>GitHub</span>
+            </a>
+            <a href="https://wa.me/917812881224" target="_blank" rel="noopener noreferrer" class="social-pill">
+              <i class="fab fa-whatsapp" aria-hidden="true"></i>
+              <span>WhatsApp</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-form-card spotlight-card reveal">
+          <div class="card-spotlight" aria-hidden="true"></div>
+          <div class="form-card-head">
+            <div>
+              <h3>Quick WhatsApp Message</h3>
+              <p>Choose a topic or write your own message to chat directly.</p>
+            </div>
+            <span class="wa-live-badge"><span class="pulse-dot" aria-hidden="true"></span> Instant Chat</span>
+          </div>
+
+          <div class="quick-prompts" aria-label="Quick message templates">
+            <button type="button" class="prompt-chip" data-prompt="Hi Narayanan, I'd like to discuss an entry-level / internship opportunity with you.">Job / Internship</button>
+            <button type="button" class="prompt-chip" data-prompt="Hi Narayanan, I'd like to connect regarding an Embedded Systems / microcontroller project.">Embedded Project</button>
+            <button type="button" class="prompt-chip" data-prompt="Hi Narayanan, I'd like to discuss a Python / Django development project.">Python / Django</button>
+          </div>
+
+          <form id="contact-form" class="contact-form">
+            <div class="form-row">
+              <div class="input-group">
+                <label for="user_name">Your Name</label>
+                <input type="text" id="user_name" name="user_name" placeholder="Enter Your Name" autocomplete="name">
+              </div>
+              <div class="input-group">
+                <label for="user_email">Your Email</label>
+                <input type="email" id="user_email" name="user_email" placeholder="Enter Your Email" autocomplete="email">
+              </div>
+            </div>
+
+            <div class="input-group input-group-grow">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" placeholder="Write your message here (or click below to open WhatsApp directly)..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary submit-btn" id="submit-btn">
+              <i class="fab fa-whatsapp" aria-hidden="true"></i>
+              <span class="btn-text">Send via WhatsApp</span>
+            </button>
+
+            <p id="success-msg" class="form-status success" role="status" aria-live="polite" hidden>
+              <i class="fab fa-whatsapp" aria-hidden="true"></i>
+              <span>Opening WhatsApp chat... <a id="wa-direct-link" href="https://wa.me/917812881224" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">Click here if it didn't open</a>.</span>
+            </p>
+          </form>
+
+          <div class="form-card-foot">
+            <span><i class="fas fa-bolt" aria-hidden="true"></i> Direct chat to +91 78128 81224</span>
+            <span><i class="fas fa-envelope" aria-hidden="true"></i> Or email narayanan1217@gmail.com</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-name">Narayanan <span>E</span></span>
+        <p>Electronics &amp; Communication Engineering &bull; Python &amp; Embedded Systems</p>
+      </div>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#about">Profile</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#achievements">Co-Curriculum</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <p class="footer-copy">&copy; <span id="current-year"></span> Narayanan E. Tiruvannamalai.</p>
+    </div>
+  </footer>
+
+  <!-- Toast & Back to Top -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">
+    <i class="fas fa-arrow-up" aria-hidden="true"></i>
+  </button>
 </body>
 </html>
